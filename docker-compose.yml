@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - DATABASE_URL=sqlite:///data/lkb.db
+      - CHROMA_PERSIST_DIR=data/chroma
+      - UPLOAD_DIR=data/uploads
+    volumes:
+      - lkb_data:/app/data
+
+  frontend:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - LKB_API_URL=http://api:8000
+    command: streamlit run lkb_frontend/app.py --server.port 8501 --server.headless true --server.address 0.0.0.0
+    depends_on:
+      - api
+
+volumes:
+  lkb_data:

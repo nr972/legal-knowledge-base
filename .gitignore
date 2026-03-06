@@ -29,3 +29,7 @@ Thumbs.db
 
 # Data (real contract data should never be committed)
 data/real/
+data/*.db
+data/chroma/
+data/uploads/
+data/generated/
